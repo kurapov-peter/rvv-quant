@@ -13,7 +13,7 @@ struct RVVL1Norm {
       vfloat32m1_t v_data = __riscv_vle32_v_f32m1(&data[i], vl);
       vfloat32m1_t v_abs = __riscv_vfabs_v_f32m1(v_data, vl);
       vfloat32m1_t v_sum = __riscv_vfredusum_vs_f32m1_f32m1(
-          __riscv_vfmv_s_f_f32m1(0.0f, vl), v_abs, vl);
+          v_abs, __riscv_vfmv_s_f_f32m1(0.0f, vl), vl);
       sum += __riscv_vfmv_f_s_f32m1_f32(v_sum);
       i += vl;
     }
@@ -29,7 +29,7 @@ struct RVVL2Norm {
       vfloat32m1_t v_data = __riscv_vle32_v_f32m1(&data[i], vl);
       vfloat32m1_t v_sqr = __riscv_vfmul_vv_f32m1(v_data, v_data, vl);
       vfloat32m1_t v_sum = __riscv_vfredusum_vs_f32m1_f32m1(
-          __riscv_vfmv_s_f_f32m1(0.0f, vl), v_sqr, vl);
+          v_sqr, __riscv_vfmv_s_f_f32m1(0.0f, vl), vl);
       sum += __riscv_vfmv_f_s_f32m1_f32(v_sum);
       i += vl;
     }
